@@ -1,6 +1,8 @@
 # PawPledge: turning every “aww” into meals, meds and a second chance
 
-**Links (to fill before submission)**
+**Submitted on Kaggle (2026-12-20): https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/pawpledge-ai-micro-fundraising-for-petfinder-my**
+
+**Links**
 - Live demo: https://pawpledge.jiamu970214.workers.dev · GitHub: https://github.com/Jeromelll/pawpledge-ai-fur-good
 - Public Kaggle Notebook: https://www.kaggle.com/code/jeromeleto/pawpledge-data-science-modeling · Video (2:47): https://youtu.be/aOGHEeF9Maw
 

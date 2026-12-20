@@ -1,11 +1,13 @@
 # PawPledge — PetFinder.my · AI Fur Good 参赛 MVP
 
-**结论**：PawPledge 是一个可在线访问的端到端 MVP（Cloudflare 免费托管 + 浏览器端 ONNX 推理 + 4 个模型 + 可执行 Kaggle Notebook + 规则/成本/Writeup/视频脚本），方向是用 AI 把“看宠物”的瞬间转成给收容所/救助人的小额募捐。
+**结论**：PawPledge 已作为 PetFinder.my · AI Fur Good 参赛作品**正式提交**（在线 demo、2:47 演示视频、公开 Kaggle Notebook、公开 GitHub 仓库与 Kaggle Writeup 均已上线/提交；详见 `SUBMISSION.md`）。PawPledge 是一个可在线访问的端到端 MVP（Cloudflare 免费托管 + 浏览器端 ONNX 推理 + 4 个模型 + 可执行 Kaggle Notebook + 规则/成本/Writeup/视频脚本），方向是用 AI 把“看宠物”的瞬间转成给收容所/救助人的小额募捐。
 
 - **在线 demo**：https://pawpledge.jiamu970214.workers.dev
 - **GitHub**：https://github.com/Jeromelll/pawpledge-ai-fur-good
 - **演示视频（2:47，YouTube）**：https://youtu.be/aOGHEeF9Maw
-- **Kaggle Notebook / Writeup / 视频**：见提交清单（下方第 1 节持续更新）
+- **Kaggle Notebook**：https://www.kaggle.com/code/jeromeleto/pawpledge-data-science-modeling
+- **Kaggle Writeup（已提交）**：https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/pawpledge-ai-micro-fundraising-for-petfinder-my
+- **提交记录与核验**：`SUBMISSION.md`
 
 当前在线 demo 可跑通“宠物建档 → 照片本地评分（ONNX Runtime Web）→ Guess & Give → 智能定额 → 模拟支付 → 赞助配捐 → 风控”全链路；所有支付均为模拟，赞助商为虚构 mock 品牌，演示宠物档案为合成，公开演示照片为 Wikimedia Commons 的 CC 许可/公有领域图片（见 `PHOTO_CREDITS.md`）。
 
@@ -23,7 +25,9 @@
 | 规则与提交要求摘录 | `RULES_AND_RUBRIC.md` | ✅ 已核对（含 2026-12-20 报名状态） |
 | 评分 rubric 对应得分点 | 本文件第 4 节 | ✅ |
 | 本地实验记录 | `EXPERIMENTS.md` | ✅ |
-| 1,500 词 Writeup 草稿 | `WRITEUP_DRAFT.md` | ✅ 草稿，链接待补 |
+| 1,500 词 Writeup（已提交 Kaggle） | `WRITEUP_DRAFT.md` | ✅ 已正式提交（1,247 词），链接已补全 |
+| 提交记录与链接汇总 | `SUBMISSION.md` | ✅ |
+| 在线演示视频（2:47） | https://youtu.be/aOGHEEf9Maw | ✅ 已上传 YouTube Public |
 | ≤3 分钟演示视频脚本 | `VIDEO_SCRIPT.md` | ✅ 脚本 |
 | 测试 | `tests/test_api.py` | ✅ 9/9 通过（约 6 秒） |
 
@@ -172,10 +176,10 @@ petfinder/
 ## 6. 下一步（提交前剩余动作）
 
 1. **在线 demo**：✅ 已部署 `https://pawpledge.jiamu970214.workers.dev`（Cloudflare 免费 Worker + KV + 静态资产，浏览器端 ONNX 推理）。需保持在线到评审结束（约 2027-04-30）；本地 `server.py` 仍可离线复现。
-2. **录 3 分钟视频**：按 `VIDEO_SCRIPT.md` 录制（线上 demo 截图 + 英文口播），上传 YouTube（≤3 分钟），清楚标注模拟支付、mock 赞助商、合成宠物档案。
-3. **公开 Kaggle Notebook**：用 Kaggle CLI 推送 `notebook/pawpledge_ml_notebook.ipynb`，附 `petfinder-pawpularity-score` 与 `petfinder-adoption-prediction` 数据源并公开。
-4. **提交 Kaggle Writeup**：以 `WRITEUP_DRAFT.md` 为底稿（≤1,500 词），补全链接、封面图与产品截图，点击正式提交（每队仅 1 篇）。
-5. **公开 GitHub 仓库**：✅ 已建 `https://github.com/Jeromelll/pawpledge-ai-fur-good`（MIT 代码；公开仓库不含大赛原始数据行与 starter 照片，演示照片为 Wikimedia Commons CC 许可）。
+2. **演示视频**：✅ 已上传 YouTube `https://youtu.be/aOGHEeF9Maw`（2:47，Public，英文口播 + 线上 demo 截图）。
+3. **公开 Kaggle Notebook**：✅ 已发布 `https://www.kaggle.com/code/jeromeleto/pawpledge-data-science-modeling`（公开，状态 COMPLETE，T4 GPU 端到端复现全部指标）。
+4. **Kaggle Writeup**：✅ 已正式提交 `https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/pawpledge-ai-micro-fundraising-for-petfinder-my`（7/7 checklist，附 Notebook 文件、视频、截图、demo/GitHub/Notebook 链接；截止前可修改重交）。
+5. **公开 GitHub 仓库**：✅ 已建并推送 `https://github.com/Jeromelll/pawpledge-ai-fur-good`（MIT 代码；公开仓库不含大赛原始数据行与 starter 照片，演示照片为 Wikimedia Commons CC 许可）。
 6. **可选增强**（不影响当前可用性）：
    - 视觉模型换更大 backbone 或轻量微调，把 Pawpularity RMSE 从 18.3 往下压；
    - 接 Stripe test mode 做真实沙箱 Checkout（当前为内置模拟收银台，规则允许）；

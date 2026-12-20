@@ -48,7 +48,7 @@ PawPledge is a working digital fundraising system for PetFinder.my, shelters and
 
 md("""
 ## 0. Setup & data discovery
-The notebook auto-detects the local repo layout (`../data/raw`) or the standard Kaggle input paths. No paid APIs, no GPU required (a GPU/MPS speeds up the embedding extraction cell).
+The notebook auto-detects the local repo layout (`../data/raw`) or the Kaggle competition input paths (`/kaggle/input/competitions/...`). No paid APIs and no GPU required (a GPU/MPS speeds up the embedding extraction cell; on Kaggle the 9,912 JPEGs are read from network storage with 4 loader threads, which can take a few minutes).
 """)
 
 code("""
@@ -89,39 +89,52 @@ def _first_existing(cands):
             return Path(c)
     return None
 
-PAW_CSV = _first_existing(LOCAL_PAW + [Path("/kaggle/input/petfinder-pawpularity-score/train.csv")])
-ADOPTION_CSV = _first_existing(LOCAL_ADOPT + [
-    Path("/kaggle/input/petfinder-adoption-prediction/train/train.csv"),
-    Path("/kaggle/input/petfinder-adoption-prediction/train.csv"),
+# Fast, explicit Kaggle layouts (avoid recursive walks over ~70k metadata/image files on FUSE).
+PAW_CSV = _first_existing(LOCAL_PAW + [
+    Path("/kaggle/input/competitions/petfinder-pawpularity-score/train.csv"),
+    Path("/kaggle/input/petfinder-pawpularity-score/train.csv"),
 ])
-PAW_IMG_DIR = _first_existing(LOCAL_IMG + [Path("/kaggle/input/petfinder-pawpularity-score/train")])
+ADOPTION_CSV = _first_existing(LOCAL_ADOPT + [
+    Path("/kaggle/input/competitions/petfinder-adoption-prediction/train/train.csv"),
+    Path("/kaggle/input/competitions/petfinder-adoption-prediction/train.csv"),
+    Path("/kaggle/input/petfinder-adoption-prediction/train/train.csv"),
+])
+PAW_IMG_DIR = _first_existing(LOCAL_IMG + [
+    Path("/kaggle/input/competitions/petfinder-pawpularity-score/train"),
+    Path("/kaggle/input/petfinder-pawpularity-score/train"),
+])
 
-# Robust discovery on Kaggle (competition inputs can be nested under a folder with any layout).
-if Path("/kaggle/input").exists():
-    if PAW_CSV is None or ADOPTION_CSV is None:
-        for p in Path("/kaggle/input").rglob("*.csv"):
-            try:
-                head = pd.read_csv(p, nrows=1)
-            except Exception:
-                continue
-            if "Pawpularity" in head.columns and PAW_CSV is None:
-                PAW_CSV = p
-            if "AdoptionSpeed" in head.columns and ADOPTION_CSV is None:
-                ADOPTION_CSV = p
-    if PAW_IMG_DIR is None and PAW_CSV is not None:
-        for d in [PAW_CSV.parent / "train", PAW_CSV.parent / "train_images",
-                  PAW_CSV.parent / "images", PAW_CSV.parent.parent / "train", PAW_CSV.parent]:
-            if d.is_dir() and any(d.glob("*.jpg")):
-                PAW_IMG_DIR = d
-                break
-        if PAW_IMG_DIR is None:
-            for d in PAW_CSV.parent.rglob("*"):
-                if d.is_dir() and any(d.glob("*.jpg")):
-                    PAW_IMG_DIR = d
-                    break
+# Shallow fallback: inspect only a few likely dirs (never recurse into train_metadata/test_metadata).
+if Path("/kaggle/input").exists() and (PAW_CSV is None or ADOPTION_CSV is None or PAW_IMG_DIR is None):
+    probes = [Path("/kaggle/input"), Path("/kaggle/input/competitions")]
+    for base in list(probes):
+        if base.is_dir():
+            for child in sorted(base.iterdir()):
+                if child.is_dir():
+                    probes.append(child)
+                    for sub in ("train", "images", "train_images"):
+                        if (child / sub).is_dir():
+                            probes.append(child / sub)
+    for d in probes:
+        if not d.is_dir():
+            continue
+        for f in d.iterdir():
+            if f.is_file() and f.suffix.lower() == ".csv":
+                try:
+                    cols = pd.read_csv(f, nrows=1).columns
+                except Exception:
+                    continue
+                if "Pawpularity" in cols and PAW_CSV is None:
+                    PAW_CSV = f
+                if "AdoptionSpeed" in cols and ADOPTION_CSV is None:
+                    ADOPTION_CSV = f
+            elif f.is_dir() and f.name in ("train", "train_images", "images") and PAW_IMG_DIR is None:
+                if any(x.suffix.lower() == ".jpg" for x in list(f.iterdir())[:5]):
+                    PAW_IMG_DIR = f
     if PAW_CSV is None or ADOPTION_CSV is None or PAW_IMG_DIR is None:
-        listing = sorted(str(p) for p in Path("/kaggle/input").rglob("*"))[:80]
-        raise FileNotFoundError(f"Could not locate starter data under /kaggle/input. Listing: {listing}")
+        listing = sorted(str(p) for p in Path("/kaggle/input").iterdir())
+        raise FileNotFoundError(f"Could not locate starter data. Top-level /kaggle/input: {listing}")
+
 def _short(p):
     try:
         return os.path.relpath(str(Path(p).resolve()), str(BASE.resolve()))
@@ -194,7 +207,9 @@ else:
     out, bs, t0 = [], 128, time.time()
     with torch.no_grad():
         for s in range(0, len(paths), bs):
-            batch = [tf(Image.open(p).convert("RGB")) for p in paths[s:s+bs]]
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=4) as ex:
+                batch = list(ex.map(lambda p: tf(Image.open(p).convert("RGB")), paths[s:s+bs]))
             x = torch.stack(batch).to(device)
             f = model.avgpool(model.features(x)).flatten(1)
             out.append(f.cpu().numpy())
