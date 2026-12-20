@@ -2,7 +2,7 @@
 
 **Links (to fill before submission)**
 - Live demo: https://pawpledge.jiamu970214.workers.dev · GitHub: https://github.com/Jeromelll/pawpledge-ai-fur-good
-- Public Kaggle Notebook: `<KAGGLE_NOTEBOOK_URL>` · Video (≤3 min): `<YOUTUBE_URL>`
+- Public Kaggle Notebook: https://www.kaggle.com/code/jeromeleto/pawpledge-data-science-modeling · Video (2:47): https://youtu.be/aOGHEeF9Maw
 
 ## The problem
 

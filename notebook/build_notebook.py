@@ -79,22 +79,49 @@ def find_path(candidates):
             return p
     raise FileNotFoundError("Not found in: " + ", ".join(map(str, candidates)))
 
-PAW_CSV = find_path([
-    BASE / "data/raw/pawpularity_train.csv",
-    BASE / "../data/raw/pawpularity_train.csv",
-    Path("/kaggle/input/petfinder-pawpularity-score/train.csv"),
-])
-PAW_IMG_DIR = find_path([
-    BASE / "data/raw/pawpularity/train",
-    BASE / "../data/raw/pawpularity/train",
-    Path("/kaggle/input/petfinder-pawpularity-score/train"),
-])
-ADOPTION_CSV = find_path([
-    BASE / "data/raw/adoption_train.csv",
-    BASE / "../data/raw/adoption_train.csv",
+LOCAL_PAW = [BASE / "data/raw/pawpularity_train.csv", BASE / "../data/raw/pawpularity_train.csv"]
+LOCAL_IMG = [BASE / "data/raw/pawpularity/train", BASE / "../data/raw/pawpularity/train"]
+LOCAL_ADOPT = [BASE / "data/raw/adoption_train.csv", BASE / "../data/raw/adoption_train.csv"]
+
+def _first_existing(cands):
+    for c in cands:
+        if Path(c).exists():
+            return Path(c)
+    return None
+
+PAW_CSV = _first_existing(LOCAL_PAW + [Path("/kaggle/input/petfinder-pawpularity-score/train.csv")])
+ADOPTION_CSV = _first_existing(LOCAL_ADOPT + [
     Path("/kaggle/input/petfinder-adoption-prediction/train/train.csv"),
     Path("/kaggle/input/petfinder-adoption-prediction/train.csv"),
 ])
+PAW_IMG_DIR = _first_existing(LOCAL_IMG + [Path("/kaggle/input/petfinder-pawpularity-score/train")])
+
+# Robust discovery on Kaggle (competition inputs can be nested under a folder with any layout).
+if Path("/kaggle/input").exists():
+    if PAW_CSV is None or ADOPTION_CSV is None:
+        for p in Path("/kaggle/input").rglob("*.csv"):
+            try:
+                head = pd.read_csv(p, nrows=1)
+            except Exception:
+                continue
+            if "Pawpularity" in head.columns and PAW_CSV is None:
+                PAW_CSV = p
+            if "AdoptionSpeed" in head.columns and ADOPTION_CSV is None:
+                ADOPTION_CSV = p
+    if PAW_IMG_DIR is None and PAW_CSV is not None:
+        for d in [PAW_CSV.parent / "train", PAW_CSV.parent / "train_images",
+                  PAW_CSV.parent / "images", PAW_CSV.parent.parent / "train", PAW_CSV.parent]:
+            if d.is_dir() and any(d.glob("*.jpg")):
+                PAW_IMG_DIR = d
+                break
+        if PAW_IMG_DIR is None:
+            for d in PAW_CSV.parent.rglob("*"):
+                if d.is_dir() and any(d.glob("*.jpg")):
+                    PAW_IMG_DIR = d
+                    break
+    if PAW_CSV is None or ADOPTION_CSV is None or PAW_IMG_DIR is None:
+        listing = sorted(str(p) for p in Path("/kaggle/input").rglob("*"))[:80]
+        raise FileNotFoundError(f"Could not locate starter data under /kaggle/input. Listing: {listing}")
 def _short(p):
     try:
         return os.path.relpath(str(Path(p).resolve()), str(BASE.resolve()))

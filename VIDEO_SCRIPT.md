@@ -1,5 +1,7 @@
 # 演示视频脚本（目标 2 分 50 秒，≤3 分钟）
 
+**已发布视频**：https://youtu.be/aOGHEeF9Maw （2:47，英文口播 + 线上 demo 截图；标题 “PawPledge — AI micro-fundraising for PetFinder.my (AI Fur Good 2026-27 demo)”）。
+
 **形式**：直屏录屏 + 口播（不需要花哨剪辑；评委看清“新输入能跑通”比剪辑重要）。
 **录制前**：本地启动 `cd petfinder/app && python3 server.py`，打开 `http://127.0.0.1:8000`，浏览器缩放 100%，关闭其他标签页；准备好一段口播文本与麦克风。
 **必须口播/画面标注**：支付是模拟、赞助商是虚构 mock 品牌、演示宠物档案是合成、照片来自官方旧赛数据集仅用于比赛演示、模型是本地经典模型无 LLM 调用。

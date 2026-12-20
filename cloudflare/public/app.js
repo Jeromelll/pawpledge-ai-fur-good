@@ -146,7 +146,7 @@ import * as PawEngine from "./pawengine.js";
       <div><strong>PawPledge</strong> — a working AI fundraising demo for PetFinder.my, shelters and rescuers.<br>
       Simulated payments · mock sponsor brands · no PetFinder.my scraping.</div>
       <div class="small">Models: EfficientNet-B0 + Ridge (appeal) · HistGradientBoosting (adoption speed) · Logistic (donor ask, bot risk)<br>
-      Models: PetFinder.my Pawpularity (9,912) & Adoption Prediction (14,993) starter datasets. Public demo photos: CC-licensed Wikimedia Commons (see PHOTO_CREDITS.md).</div>
+      Data: PetFinder.my Pawpularity (9,912) & Adoption Prediction (14,993) starter datasets. Public demo photos: CC-licensed Wikimedia Commons (<a href="/PHOTO_CREDITS.md" target="_blank" rel="noopener">credits</a>). <a href="https://github.com/Jeromelll/pawpledge-ai-fur-good" target="_blank" rel="noopener">GitHub</a> · <a href="https://pawpledge.jiamu970214.workers.dev">Live demo</a></div>
     </div>`;
   }
 

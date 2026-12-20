@@ -4,6 +4,7 @@
 
 - **在线 demo**：https://pawpledge.jiamu970214.workers.dev
 - **GitHub**：https://github.com/Jeromelll/pawpledge-ai-fur-good
+- **演示视频（2:47，YouTube）**：https://youtu.be/aOGHEeF9Maw
 - **Kaggle Notebook / Writeup / 视频**：见提交清单（下方第 1 节持续更新）
 
 当前在线 demo 可跑通“宠物建档 → 照片本地评分（ONNX Runtime Web）→ Guess & Give → 智能定额 → 模拟支付 → 赞助配捐 → 风控”全链路；所有支付均为模拟，赞助商为虚构 mock 品牌，演示宠物档案为合成，公开演示照片为 Wikimedia Commons 的 CC 许可/公有领域图片（见 `PHOTO_CREDITS.md`）。
