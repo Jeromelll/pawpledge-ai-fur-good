@@ -1,0 +1,15 @@
+{
+  "name": "pawpledge",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-13",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "STATE",
+      "id": "ea9fa69acf0e42c8a5b4ee710bc44dff"
+    }
+  ]
+}

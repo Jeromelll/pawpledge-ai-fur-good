@@ -1,0 +1,10 @@
+# Raw starter datasets and intermediate embeddings (large; re-download from Kaggle)
+data/raw/
+data/processed/
+# Runtime database, uploads and bytecode
+app/data/
+__pycache__/
+*.pyc
+.DS_Store
+cloudflare/.wrangler/
+.wrangler/

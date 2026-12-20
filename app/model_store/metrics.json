@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-20T06:08:54+00:00",
+  "pawpularity": {
+    "chosen": {
+      "alpha": 8000,
+      "rmse": 18.32845012269784,
+      "mae": 13.526905710991588,
+      "r2": 0.20768357428913642,
+      "spearman": 0.4044877691520146
+    },
+    "baseline_mean": {
+      "rmse": 20.59095133915306,
+      "mae": 15.425888557807498,
+      "r2": 0.0,
+      "spearman": 0.0
+    },
+    "flags_only": {
+      "rmse": 20.594897057293387,
+      "mae": 15.423556824284661,
+      "r2": -0.0003832844944609004,
+      "spearman": 0.02010092188964981
+    },
+    "n_train": 9912,
+    "model": "EfficientNet-B0 (frozen ImageNet) + Ridge",
+    "chosen_alpha": 8000
+  },
+  "adoption": {
+    "chosen": {
+      "accuracy": 0.4126592409791236,
+      "macro_f1": 0.32524681758707896,
+      "qwk": 0.3504361548795224,
+      "log_loss": 1.3307866393506742,
+      "long_stay_auc": 0.7082188705960466
+    },
+    "majority": {
+      "accuracy": 0.2799306342960048,
+      "macro_f1": 0.08748306409588327
+    },
+    "logistic": {
+      "accuracy": 0.38344560795037685,
+      "macro_f1": 0.28968707089587264,
+      "qwk": 0.3134677648704175,
+      "log_loss": 1.3677313803813707,
+      "long_stay_auc": 0.6817842064982994
+    },
+    "n_train": 14993,
+    "model": "HistGradientBoostingClassifier (ordinal-encoded categoricals)",
+    "per_class_recall": [
+      0.0268,
+      0.3269,
+      0.4102,
+      0.2249,
+      0.6617
+    ]
+  },
+  "donor": {
+    "metrics": {
+      "auc": 0.751298258331645,
+      "brier": 0.012493177570192294,
+      "log_loss": 0.063297070743088,
+      "mean_predicted": 0.012790680809176601,
+      "mean_actual": 0.0128
+    },
+    "policy": {
+      "completion_rate": 0.92,
+      "expected_rm_per_1000_impressions": {
+        "fixed_25": 352.5,
+        "smart_ask": 372.7,
+        "fixed_grid": {
+          "10": 188.3,
+          "25": 352.5,
+          "50": 359.6,
+          "100": 90.7
+        }
+      },
+      "uplift_vs_fixed25_pct": 5.7,
+      "chosen_ask_distribution": {
+        "25": 0.563,
+        "50": 0.437
+      },
+      "chosen_ask_by_appeal_quartile": {
+        "0": 25.0,
+        "1": 25.0,
+        "2": 43.7,
+        "3": 50.0
+      },
+      "conversion_by_ask_observed": {
+        "10": 0.0186,
+        "25": 0.0162,
+        "50": 0.0066,
+        "100": 0.0011
+      }
+    },
+    "synthetic": true,
+    "model": "LogisticRegression on synthetic impression logs"
+  },
+  "bot": {
+    "metrics": {
+      "auc": 0.8990071822159302,
+      "brier": 0.05091182669820661,
+      "log_loss": 0.20318209898244285
+    },
+    "thresholds": {
+      "0.4": {
+        "precision": 0.857,
+        "recall": 0.703,
+        "false_positive_rate": 0.0197
+      },
+      "0.5": {
+        "precision": 0.904,
+        "recall": 0.663,
+        "false_positive_rate": 0.0118
+      },
+      "0.6": {
+        "precision": 0.931,
+        "recall": 0.619,
+        "false_positive_rate": 0.0077
+      },
+      "0.7": {
+        "precision": 0.952,
+        "recall": 0.555,
+        "false_positive_rate": 0.0047
+      },
+      "0.8": {
+        "precision": 0.969,
+        "recall": 0.473,
+        "false_positive_rate": 0.0026
+      }
+    },
+    "synthetic": true,
+    "model": "LogisticRegression on synthetic session logs"
+  }
+}

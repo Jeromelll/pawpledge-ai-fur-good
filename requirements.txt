@@ -1,0 +1,11 @@
+# PawPledge runtime + training + notebook dependencies (no paid APIs)
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.6
+scipy>=1.13
+pillow>=10
+joblib>=1.4
+torch>=2.4
+torchvision>=0.19
+nbformat>=5.10
+nbclient>=0.10
